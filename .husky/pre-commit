@@ -1,0 +1,13 @@
+npx lint-staged
+gitleaks protect --staged --verbose
+npm run test
+npm run check:three-dupes
+trufflehog git file://. --fail --no-update
+# Non-blocking: the only remaining finding (brace-expansion via eslint's minimatch)
+# has no fix that doesn't break eslint-plugin-react (needs a removed ESLint 10 API) -
+# revisit when that plugin ships ESLint 10 support. Still prints the report every commit.
+npm run audit || true
+
+# Keep the code-review-graph in sync with what's about to be committed.
+# Never blocks the commit - a graph hiccup shouldn't stop you from shipping.
+command -v code-review-graph >/dev/null 2>&1 && code-review-graph update --skip-flows || true

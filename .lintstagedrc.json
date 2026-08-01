@@ -1,0 +1,4 @@
+{
+  "*.{js,jsx}": ["eslint --fix", "biome format --write"],
+  "*.{json,css,md}": ["biome format --write"]
+}
